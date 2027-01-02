@@ -57,7 +57,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:18px 12px 24p
 // Dosya adları: <ad>-Akilli-Tahta.html, kapak/<ad>.webp. Düzen: kademe (İlkokul, Ortaokul, Lise), ders, sınıf. İçinde sunum olmayan sınıf "Hazırlanıyor" görünür, sunum eklenince kendiliğinden açılır.
 // Sayfa dal dal açılır: kademeye dokununca dersler, derse dokununca sınıflar, sınıfa dokununca üniteler gelir; açık dala yeniden dokununca kapanır.
 // Seçmeli derslerde sınıf yerine kitap ya da düzey yazılır. Bağlantılar: #ilkokul (eski #dkab-4 de buraya gelir), #ortaokul, #lise, #dkab, #dkab-5, #dkab-5-3
-// kok: dosyaları başka depoda duran dersin adresi (Kur'an: ders-sunumlari-kuran deposu, <n>-sinif/ klasörleri; kapaklar yine buradaki kapak/ içinde)
+// kok: dosyaları başka depoda duran dersin adresi (Kur'an: ders-sunumlari-kuran deposu, <n>-sinif/ klasörleri; siyer: aynı depoda siyer/<n>-sinif/; kapaklar yine buradaki kapak/ içinde)
 // unite satırı: [ünite no, ünite adı, slayt sayısı, dosya adı, kısa açıklama, dosya MB]. Ses, tahta dosyasının içindedir; ayrı sesli dosya konmaz, sayfada "sesli" yazılmaz
 const KADEME=[{k:'ilkokul',ad:'İlkokul',c:'#8A5A1E'},{k:'ortaokul',ad:'Ortaokul',c:'#2F6B4C'},{k:'lise',ad:'Lise',c:'#323F85'}];
 const bos=(...x)=>x.map(ad=>({n:parseInt(ad)+'-sinif',ad,unite:[]}));
@@ -113,28 +113,28 @@ const DERSLER=[
   {n:'8-sinif',ad:'8. Sınıf',unite:[
    [1,'Kur’an-ı Kerim’i Tanıyalım',73,'8-Sinif-Kuran-1-Unite-Kuran-i-Kerimi-Taniyalim','Temel konular, Hz. Yakup ve Hz. Yusuf, Hucurât suresi',10],
    [2,'Kur’an-ı Kerim’i Güzel Okuma',128,'8-Sinif-Kuran-2-Unite-Kuran-i-Kerimi-Guzel-Okuma','İdgam, ra harfi, vakıf ve secde, beş sure ve Ayetü’l-Kürsi',44]]}]},
- {k:'siyer',kd:'ortaokul',ad:'Peygamberimizin Hayatı',et:'Siyer',c:'#8A5A1E',siniflar:[
+ {k:'siyer',kd:'ortaokul',kok:'/ders-sunumlari-kuran/siyer/',ad:'Peygamberimizin Hayatı',et:'Siyer',c:'#8A5A1E',siniflar:[
   {n:'5-sinif',ad:'5. Sınıf',unite:[
    [1,'Çocukluk Yıllarında Peygamberimiz',67,'5-Sinif-Siyer-1-Unite-Cocukluk-Yillarinda-Peygamberimiz','Doğduğu çevre, doğumu ve çocukluğu',30],
-   [2,'Peygamberimizin Çevresindeki Çocuklar',72,'5-Sinif-Siyer-2-Unite-Peygamberimizin-Cevresindeki-Cocuklar','Çocuklarla iletişimi, çocukların dünyası ve yanında yetişenler',9],
-   [3,'Rehberim Peygamberim',64,'5-Sinif-Siyer-3-Unite-Rehberim-Peygamberim','Temizlik, yeme içme ve giyim kuşam adabı',5],
-   [4,'Aile Hayatında Peygamberimiz',60,'5-Sinif-Siyer-4-Unite-Aile-Hayatinda-Peygamberimiz','Eş, baba ve dede olarak Peygamberimiz',7]]},
+   [2,'Peygamberimizin Çevresindeki Çocuklar',72,'5-Sinif-Siyer-2-Unite-Peygamberimizin-Cevresindeki-Cocuklar','Çocuklarla iletişimi, çocukların dünyası ve yanında yetişenler',31],
+   [3,'Rehberim Peygamberim',64,'5-Sinif-Siyer-3-Unite-Rehberim-Peygamberim','Temizlik, yeme içme ve giyim kuşam adabı',23],
+   [4,'Aile Hayatında Peygamberimiz',60,'5-Sinif-Siyer-4-Unite-Aile-Hayatinda-Peygamberimiz','Eş, baba ve dede olarak Peygamberimiz',24]]},
   {n:'6-sinif',ad:'6. Sınıf',unite:[
-   [1,'Gençlik Yıllarında Peygamberimiz',53,'6-Sinif-Siyer-1-Unite-Genclik-Yillarinda-Peygamberimiz','Ahlaki özellikleri ve vahyin gelişi',5],
-   [2,'Peygamberimizin Çevresindeki Gençler',56,'6-Sinif-Siyer-2-Unite-Peygamberimizin-Cevresindeki-Gencler','Gençlerle iletişimi, gençlerin dünyası ve yanında yetişenler',5],
-   [3,'Rehberim Peygamberim',57,'6-Sinif-Siyer-3-Unite-Rehberim-Peygamberim','Allah’a bağlılığı, namaz ve şükür',6],
-   [4,'Toplumsal Hayatta Peygamberimiz',50,'6-Sinif-Siyer-4-Unite-Toplumsal-Hayatta-Peygamberimiz','Toplumsal ilişkileri ve çevre bilinci',5]]},
+   [1,'Gençlik Yıllarında Peygamberimiz',53,'6-Sinif-Siyer-1-Unite-Genclik-Yillarinda-Peygamberimiz','Ahlaki özellikleri ve vahyin gelişi',19],
+   [2,'Peygamberimizin Çevresindeki Gençler',56,'6-Sinif-Siyer-2-Unite-Peygamberimizin-Cevresindeki-Gencler','Gençlerle iletişimi, gençlerin dünyası ve yanında yetişenler',21],
+   [3,'Rehberim Peygamberim',57,'6-Sinif-Siyer-3-Unite-Rehberim-Peygamberim','Allah’a bağlılığı, namaz ve şükür',21],
+   [4,'Toplumsal Hayatta Peygamberimiz',50,'6-Sinif-Siyer-4-Unite-Toplumsal-Hayatta-Peygamberimiz','Toplumsal ilişkileri ve çevre bilinci',18]]},
   {n:'7-sinif',ad:'7. Sınıf',unite:[
-   [1,'Hicret’ten Önce Peygamberimiz',66,'7-Sinif-Siyer-1-Unite-Hicretten-Once-Peygamberimiz','Davet, Taif, İsra ve Miraç, hicret yolculuğu',6],
-   [2,'Peygamberimizin Mekkeli Arkadaşları',50,'7-Sinif-Siyer-2-Unite-Peygamberimizin-Mekkeli-Arkadaslari','Sahabilerle iletişimi, muhacirler ve yakın arkadaşları',5],
-   [3,'Rehberim Peygamberim',50,'7-Sinif-Siyer-3-Unite-Rehberim-Peygamberim','Sabır, oruç, infak ve sadaka',5],
-   [4,'İlim Hayatında Peygamberimiz',42,'7-Sinif-Siyer-4-Unite-Ilim-Hayatinda-Peygamberimiz','İlme verdiği önem ve teşvik ettiği sahabiler',4]]},
+   [1,'Hicret’ten Önce Peygamberimiz',66,'7-Sinif-Siyer-1-Unite-Hicretten-Once-Peygamberimiz','Davet, Taif, İsra ve Miraç, hicret yolculuğu',25],
+   [2,'Peygamberimizin Mekkeli Arkadaşları',50,'7-Sinif-Siyer-2-Unite-Peygamberimizin-Mekkeli-Arkadaslari','Sahabilerle iletişimi, muhacirler ve yakın arkadaşları',18],
+   [3,'Rehberim Peygamberim',50,'7-Sinif-Siyer-3-Unite-Rehberim-Peygamberim','Sabır, oruç, infak ve sadaka',19],
+   [4,'İlim Hayatında Peygamberimiz',42,'7-Sinif-Siyer-4-Unite-Ilim-Hayatinda-Peygamberimiz','İlme verdiği önem ve teşvik ettiği sahabiler',16]]},
   {n:'8-sinif',ad:'8. Sınıf',unite:[
-   [1,'Peygamberimizin Medine Yılları',77,'8-Sinif-Siyer-1-Unite-Peygamberimizin-Medine-Yillari','Hicret, Medine’de yeni toplum, Mekke’nin fethi ve veda',7],
-   [2,'Peygamberimizin Dindeki Konumu',70,'8-Sinif-Siyer-2-Unite-Peygamberimizin-Dindeki-Konumu','Vahyi ulaştırması, açıklaması ve yaşayarak öğretmesi',7],
-   [3,'Peygamberimiz ve Sosyal Hayat',62,'8-Sinif-Siyer-3-Unite-Peygamberimiz-ve-Sosyal-Hayat','Adil yönetici, sorun çözme, çalışma hayatı ve çevre bilinci',6],
-   [4,'En Güzel Örnek Peygamberimiz',62,'8-Sinif-Siyer-4-Unite-En-Guzel-Ornek-Peygamberimiz','Denge, infak ve sadaka, sadelik, affedicilik',6],
-   [5,'İslam Daveti ve Sahabe',62,'8-Sinif-Siyer-5-Unite-Islam-Daveti-ve-Sahabe','Davet, âlim ve şehit sahabiler, faydalı ilim',6]]}]},
+   [1,'Peygamberimizin Medine Yılları',77,'8-Sinif-Siyer-1-Unite-Peygamberimizin-Medine-Yillari','Hicret, Medine’de yeni toplum, Mekke’nin fethi ve veda',28],
+   [2,'Peygamberimizin Dindeki Konumu',70,'8-Sinif-Siyer-2-Unite-Peygamberimizin-Dindeki-Konumu','Vahyi ulaştırması, açıklaması ve yaşayarak öğretmesi',28],
+   [3,'Peygamberimiz ve Sosyal Hayat',62,'8-Sinif-Siyer-3-Unite-Peygamberimiz-ve-Sosyal-Hayat','Adil yönetici, sorun çözme, çalışma hayatı ve çevre bilinci',23],
+   [4,'En Güzel Örnek Peygamberimiz',62,'8-Sinif-Siyer-4-Unite-En-Guzel-Ornek-Peygamberimiz','Denge, infak ve sadaka, sadelik, affedicilik',24],
+   [5,'İslam Daveti ve Sahabe',62,'8-Sinif-Siyer-5-Unite-Islam-Daveti-ve-Sahabe','Davet, âlim ve şehit sahabiler, faydalı ilim',23]]}]},
  {k:'tdb',kd:'ortaokul',ad:'Temel Dinî Bilgiler',c:'#1F6F7A',siniflar:[{n:'1-kitap',ad:'1. Kitap',unite:[
    [1,'Dinimiz İslam',69,'TDB-1-Kitap-1-Unite-Dinimiz-Islam','Kur’an ve sünnet, niçin inandığımız, mümin kimliği ve güzel isimler',31],
    [2,'Hayatımız İbadet',71,'TDB-1-Kitap-2-Unite-Hayatimiz-Ibadet','İbadetin temel ilkeleri, hükümlerine göre ibadetler ve güzel isimler',10],
